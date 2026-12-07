@@ -16,13 +16,21 @@
   <p>This is a paragraph.</p>
   <p>hoi</p>
   <p>This is another paragraph.</p>
-  <p> Onze API Key is: 2be82f87f3e36a824d44667db77802a6</p>
-  <p>
-      api.openweathermap.org/data/2.5/forecast?lat={52.084569}&lon={5.176323}&appid={2be82f87f3e36a824d44667db77802a6}
-  </p>
 </main>
 
-<script src=""></script>
+<script>
+    async function haalData() {
+        const response = await fetch("api.openweathermap.org/data/2.5/forecast?lat={52.084569}&lon={5.176323}&appid={2be82f87f3e36a824d44667db77802a6}");
+
+        if (!response.ok) {
+            throw new Error(response.status);
+        }
+
+        const data = await response.json();
+        console.log(data);
+
+        const temp = data.list.main.temp;
+</script>
 
 </body>
 </html>
