@@ -26,3 +26,256 @@ main {
   max-width: 760px;
   padding: 0 24px;
 }
+.outfit-kaarten {
+  display: grid;
+  gap: 16px;
+}
+
+.outfit-kaart {
+  padding: 16px;
+  border: 1px solid currentColor;
+  border-radius: 12px;
+}
+
+.outfit-kaart h3 {
+  margin-top: 0;
+}
+
+.outfit-kaart p {
+  margin-bottom: 0;
+}
+
+	/* Toon de outfitkaartjes naast elkaar op brede schermen. */
+@media (min-width: 700px) {
+  .outfit-kaarten {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Plaatszoeker en opmaak van het formulier */
+.locatie-formulier {
+  display: grid;
+  gap: 8px;
+  max-width: 560px;
+}
+
+.locatie-formulier label {
+  font-weight: bold;
+}
+
+.locatie-formulier input,
+.locatie-formulier button {
+  padding: 10px 12px;
+  font: inherit;
+  border-radius: 8px;
+}
+
+.locatie-formulier input {
+  min-width: 0;
+}
+
+.weer-resultaat {
+  margin: 8px 0 24px;
+  font-weight: bold;
+}
+
+
+@media (min-width: 560px) {
+  .locatie-formulier {
+    grid-template-columns: 1fr auto;
+  }
+
+  .locatie-formulier label {
+    grid-column: 1 / -1;
+  }
+}
+.home {
+  margin: 0 auto;
+  padding: 64px 24px;
+  text-align: center;
+}
+
+.home h1 {
+  margin: 0 0 16px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(42px, 8vw, 88px);
+  font-weight: normal;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+/* Houd de introductietekst op de homepage leesbaar. */
+.home p {
+  margin: 0 auto 24px;
+  max-width: 40ch;
+  font-size: 18px;
+}
+
+.startknop {
+  display: inline-block;
+  padding: 12px 20px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  color: inherit;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.startknop:hover,
+.startknop:focus-visible {
+  text-decoration: underline;
+}
+
+	/* Navigatiemenu en markering van de actieve pagina */
+.hoofdmenu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.hoofdmenu a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.outfit-kaart label {
+  display: block;
+  margin-top: 16px;
+  margin-bottom: 4px;
+}
+
+.outfit-kaart select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  font: inherit;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+}
+
+.outfit-kaart select:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.weerkeuze {
+  margin: 20px 0;
+}
+
+.weerkeuze summary {
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.weerkeuze button {
+  margin: 10px 6px 0 0;
+  padding: 8px 14px;
+  font: inherit;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.outfit-pagina {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: clamp(32px, 6vw, 72px) 24px;
+}
+
+.outfit-pagina h1,
+.outfit-pagina h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: normal;
+  line-height: 1.1;
+}
+
+.outfit-pagina h1 {
+  margin: 0 0 28px;
+  font-size: clamp(36px, 6vw, 64px);
+  letter-spacing: -0.035em;
+}
+
+.outfit-pagina h2 {
+  margin: 36px 0 16px;
+  font-size: 30px;
+}
+
+.outfit-pagina .locatie-formulier {
+  max-width: none;
+  gap: 8px 12px;
+}
+
+.outfit-pagina .locatie-formulier input,
+.outfit-pagina .locatie-formulier button {
+  min-height: 48px;
+  border: 1px solid #b9b0a2;
+  border-radius: 10px;
+}
+
+.outfit-pagina .locatie-formulier button {
+  padding: 10px 20px;
+  background: #26221e;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.outfit-pagina .locatie-formulier button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.outfit-pagina .weerkeuze {
+  margin: 16px 0 0;
+  font-size: 0.9rem;
+}
+
+.outfit-pagina .outfit-kaarten {
+  gap: 16px;
+}
+
+.outfit-pagina .outfit-kaart {
+  padding: 22px;
+  background: #fffcf7;
+  border: 1px solid #ded5c9;
+  border-radius: 16px;
+}
+
+.outfit-pagina .outfit-kaart h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+.outfit-pagina .outfit-kaart label {
+  font-size: 0.9rem;
+}
+.outfit-pagina .outfit-kaart p {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.outfit-pagina .outfit-kaart:has(select:disabled) p {
+  color: #675e54;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.outfit-pagina .outfit-kaart:has(select:disabled) label,
+.outfit-pagina .outfit-kaart select:disabled {
+  display: none;
+}
+
+	/* Geef alle kledingfoto’s een even groot fotovak. */
+.kledingfoto {
+  width: 100%;
+  aspect-ratio: 7 / 6;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+/* Geef de gekozen weerknop een donkerdere achtergrond. */
+.weerkeuze button[aria-pressed="true"] {
+  background-color: #ded5c9;
+  border-color: #75695c;
+}
