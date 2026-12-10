@@ -45,7 +45,7 @@ main {
   margin-bottom: 0;
 }
 
-	/* Toon de outfitkaartjes naast elkaar op brede schermen. */
+/* Toon de outfitkaartjes naast elkaar op brede schermen. */
 @media (min-width: 700px) {
   .outfit-kaarten {
     grid-template-columns: repeat(3, 1fr);
@@ -78,7 +78,6 @@ main {
   margin: 8px 0 24px;
   font-weight: bold;
 }
-
 
 @media (min-width: 560px) {
   .locatie-formulier {
@@ -126,7 +125,7 @@ main {
   text-decoration: underline;
 }
 
-	/* Navigatiemenu en markering van de actieve pagina */
+/* Navigatiemenu en markering van de actieve pagina */
 .hoofdmenu {
   display: flex;
   flex-wrap: wrap;
@@ -266,7 +265,7 @@ main {
   display: none;
 }
 
-	/* Geef alle kledingfoto’s een even groot fotovak. */
+/* Geef alle kledingfoto’s een even groot fotovak. */
 .kledingfoto {
   width: 100%;
   aspect-ratio: 7 / 6;

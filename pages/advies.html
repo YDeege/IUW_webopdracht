@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Outfit samenstellen</title>
+    <link rel="stylesheet" href="../style.css" />
+  </head>
+
+  <body>
+    <nav class="hoofdmenu" aria-label="Hoofdmenu">
+      <a href="../index.html">Home</a>
+      <a href="advies.html" aria-current="page">Outfit samenstellen</a>
+      <a href="kleding.html">Kledingstukken uploaden</a>
+    </nav>
+
+    <main class="outfit-pagina">
+      <h1>Stel je outfit samen</h1>
+
+      <!-- Outfit advies op basis van plaatsnaam. -->
+      <form id="locatie-formulier" class="locatie-formulier">
+        <label for="plaats">Waar ben je?</label>
+        <input type="text" id="plaats" placeholder="Bijv. Utrecht" required />
+        <button type="submit">Bekijk mijn outfit</button>
+      </form>
+      <p id="weer-resultaat" class="weer-resultaat" aria-live="polite"></p>
+
+      <!-- Zelf weertype kiezen-->
+      <details class="weerkeuze">
+        <summary>Liever zelf het weer kiezen?</summary>
+
+        <button
+          type="button"
+          onclick="toonOutfit('T-shirt', 'Korte broek', 'Slippers')"
+        >
+          Warm
+        </button>
+        <button
+          type="button"
+          onclick="toonOutfit('Longsleeve', 'Pantalon', 'Sneakers')"
+        >
+          Mild
+        </button>
+        <button
+          type="button"
+          onclick="toonOutfit('Hoodie', 'Jeans', 'Warme schoenen')"
+        >
+          Koud
+        </button>
+      </details>
+
+      <section>
+        <h2>Kies je kleding</h2>
+
+        <!-- De drie kaartjes tonen het advies en laten de bezoeker elk kledingstuk aanpassen. -->
+        <div class="outfit-kaarten">
+          <article class="outfit-kaart">
+            <h3>Bovenkleding</h3>
+            <img id="bovenkleding-foto" class="kledingfoto" alt="" hidden />
+            <p id="bovenkleding">Nog geen advies</p>
+            <label for="bovenkleding-keuze">Liever een ander bovenstuk?</label>
+            <select
+              id="bovenkleding-keuze"
+              onchange="pasBovenkledingAan()"
+              disabled
+            >
+              <option value="">Volg het weeradvies</option>
+              <option value="T-shirt">T-shirt</option>
+              <option value="Longsleeve">Longsleeve</option>
+              <option value="Hoodie">Hoodie</option>
+            </select>
+          </article>
+
+          <article class="outfit-kaart">
+            <h3>Broeken</h3>
+            <img id="broek-foto" class="kledingfoto" alt="" hidden />
+            <p id="broek">Nog geen advies</p>
+            <label for="broek-keuze">Liever een andere broek?</label>
+            <select id="broek-keuze" onchange="pasBroekAan()" disabled>
+              <option value="">Volg het weeradvies</option>
+              <option value="Korte broek">Korte broek</option>
+              <option value="Jeans">Jeans</option>
+              <option value="Pantalon">Pantalon</option>
+            </select>
+          </article>
+
+          <article class="outfit-kaart">
+            <h3>Schoenen</h3>
+            <img id="schoenen-foto" class="kledingfoto" alt="" hidden />
+            <p id="schoenen">Nog geen advies</p>
+            <label for="schoenen-keuze">Liever andere schoenen?</label>
+            <select id="schoenen-keuze" onchange="pasSchoenenAan()" disabled>
+              <option value="">Volg het weeradvies</option>
+              <option value="Slippers">Slippers</option>
+              <option value="Sneakers">Sneakers</option>
+              <option value="Warme schoenen">Warme schoenen</option>
+            </select>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="../logic/script.js"></script>
+  </body>
+</html>
